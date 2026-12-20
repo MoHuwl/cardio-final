@@ -1,7 +1,7 @@
 // Offline support for the study app.
 // Pages/scripts: cache-first, refreshed in the background (stale-while-revalidate).
 // Images and audio: cache-first, kept across versions. Audio range requests are served from the cached full file.
-const VER = '20261220162014';
+const VER = '20261220175046';
 const SHELL = 'shell-' + VER;
 const MEDIA = 'media-v1';
 const isMedia = u => /\.(png|jpe?g|webp|m4a|mp3)$/i.test(u.pathname);
