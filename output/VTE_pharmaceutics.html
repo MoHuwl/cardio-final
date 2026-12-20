@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>VTE — Pharmaceutics (Enoxaparin, Dalteparin, Fondaparinux)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mute:#5b6475;--line:#e3e6ec;--acc:#2456c7;
+--star:#fff6d6;--starb:#e5b400;--extra:#e8f6ee;--extrab:#2e9e5b;--trap:#fdecec;--trapb:#d23c3c;
+--skip:#f0f0f2;--skipb:#8a8f99;--imp:#eef2ff;--impb:#5468d4;--chk:#fff1e6;--chkb:#e07b24}
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 18px}
+.top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0}.sub{color:var(--mute);font-size:13px}
+audio{height:34px;min-width:300px;flex:1}
+#now{font-size:13px;color:var(--mute);white-space:nowrap}
+.filters button,.jump a{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:3px 9px;cursor:pointer;color:var(--ink);text-decoration:none}
+.filters button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.jump{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;max-height:64px;overflow:auto}
+.jump a.has-star{border-color:var(--starb);background:var(--star)}.jump a.no-notes{opacity:.45}
+main{max-width:1500px;margin:0 auto;padding:16px}
+.slide{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px;scroll-margin-top:150px}
+@media(max-width:1000px){.slide{grid-template-columns:1fr}}
+.slide img{width:100%;border:1px solid var(--line);border-radius:6px;cursor:zoom-in}
+.num{font-weight:600;color:var(--mute);font-size:13px;margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ts{font:inherit;font-size:12.5px;border:1px solid var(--acc);color:var(--acc);background:#fff;border-radius:12px;padding:1px 9px;cursor:pointer}
+.ts:hover{background:var(--acc);color:#fff}
+.notes{direction:rtl;text-align:right}
+.blk{border-right:4px solid var(--line);border-radius:6px;padding:6px 10px;margin:0 0 8px;background:#fafbfc}
+.blk h4{margin:0 0 2px;font-size:13px;color:var(--mute);font-weight:600}
+.blk ul{margin:0;padding-right:18px}.blk li{margin:2px 0}
+.blk.star{background:var(--star);border-color:var(--starb)}.blk.extra{background:var(--extra);border-color:var(--extrab)}
+.blk.trap{background:var(--trap);border-color:var(--trapb)}.blk.skip{background:var(--skip);border-color:var(--skipb);color:#555}
+.blk.imp{background:var(--imp);border-color:var(--impb)}.blk.check{background:var(--chk);border-color:var(--chkb)}
+.blk.doc{border-color:var(--acc)}
+details{border:1px dashed var(--line);border-radius:6px;padding:6px 10px;margin-top:6px;background:#fff}
+summary{cursor:pointer;font-weight:600}
+.anim a{display:inline-block;margin:4px 0 0 6px;padding:3px 10px;border-radius:6px;background:#1d2330;color:#fff;text-decoration:none;font-size:13px}
+.empty{color:var(--mute);font-size:13px;direction:rtl}
+.legend{font-size:12.5px;color:var(--mute);direction:rtl;margin-top:6px}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#zoom img{max-width:96vw;max-height:96vh}
+.hide{display:none}
+</style><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1d2433"><link rel="apple-touch-icon" href="../icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="../pwa.js" defer></script></head><body>
+<header><div class="top"><div><h1>VTE — Pharmaceutics (Enoxaparin, Dalteparin, Fondaparinux)</h1><div class="sub">VTE — Pharmaceutics · من السلايدات فقط (ما فيه تسجيل) · ملاحظات من السلايدات (مسودة ChatGPT راجعها Claude)</div></div>
+<span id="now">هذه المادة من السلايدات فقط (ما فيه تسجيل).</span><audio id="player" class="hide"></audio>
+<div class="filters"><button class="on" data-f="all">الكل</button><button data-f="star">⭐ فقط</button><button data-f="notes">اللي عليها شرح</button></div></div>
+<div class="jump"><a href="#s47" class="">47</a><a href="#s48" class="">48</a><a href="#s49" class="">49</a><a href="#s50" class="">50</a><a href="#s51" class="">51</a><a href="#s52" class="">52</a><a href="#s53" class="">53</a><a href="#s54" class="">54</a><a href="#s55" class="">55</a><a href="#s56" class="">56</a></div><div class="legend">⭐ الدكتور ركّز عليها · 🎙 شرح الدكتور · ➕ قالها الدكتور وما هي في السلايد · 🔖 مهمة (تعليمنا، ما فيه تسجيل) · ⚠ فخ شائع · 🚫 الدكتور قال غير مطلوب · ❓ الصوت غير واضح هنا، راجع التسجيل</div></header>
+<main><section class="slide" id="s47" data-star="0" data-notes="1"><div><div class="num">Slide 47 </div><img loading="lazy" src="img/VTE_pharmaceutics/047.png" alt="Slide 47"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>احفظ إن LMWHs تُستخدم للـ treatment والـ prevention من clots؛ مو بس واحد منهم.</li><li>LMWHs تنتج من chemical breakdown لـ heparin إلى جزيئات أصغر؛ هذي فكرة تكوينها.</li><li>المهم في mechanism: ترتبط بـ antithrombin، وهذا يسرّع تثبيط clot-promoting proteins.</li><li>تُعطى SC مرة أو مرتين يوميًا، وما تعبر placenta؛ السلايد يربط هذا بأمان استخدامها أثناء pregnancy.</li></ul></div></div></section><section class="slide" id="s48" data-star="0" data-notes="1"><div><div class="num">Slide 48 </div><img loading="lazy" src="img/VTE_pharmaceutics/048.png" alt="Slide 48"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>ركز على dosage form: Subcutaneous Solution كـ sodium salt وpreservative free، بالقوة المذكورة 20 mg/0.2 mL.</li><li>احفظ وجود Prefilled Syringe، والأسماء المذكورة: Enoxaparin Sodium Injection وLovenox Injection.</li></ul></div></div></section><section class="slide" id="s49" data-star="0" data-notes="1"><div><div class="num">Slide 49 </div><img loading="lazy" src="img/VTE_pharmaceutics/049.png" alt="Slide 49"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>في Enoxaparin، Peak effect للـ Anti-factor Xa وanti-factor IIa خلال 3–5 ساعات؛ اربط الرقم بالـ peak.</li><li>عند dose مقدارها 40 mg، تستمر Anti-factor Xa activity حوالي 12 ساعة؛ انتبه لارتباط المدة بالـ dose المذكورة.</li><li>Half-life حسب Anti-factor Xa activity هو 4.5–7 ساعات، وأطول من standard heparin بـ 2–4 مرات.</li><li>احفظ renal point: Clearance ينخفض 30% عند CrCl &lt;30 mL/minute.</li></ul></div><div class="blk trap"><h4>⚠ فخ شائع</h4><ul><li>لا تلخبط بين Peak effect وDuration وHalf-life؛ كل واحد له رقم مختلف.</li><li>نسبة 30% تخص انخفاض Clearance؛ السلايد ما يقول إنها نسبة خفض dose.</li></ul></div><details><summary>🧠 وش يصير لـ Enoxaparin Clearance إذا كان CrCl &lt;30 mL/minute؟</summary>ينخفض Clearance بنسبة 30%.</details></div></section><section class="slide" id="s50" data-star="0" data-notes="1"><div><div class="num">Slide 50 </div><img loading="lazy" src="img/VTE_pharmaceutics/050.png" alt="Slide 50"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>احفظ Storage: داخل original container عند 25°C؛ والـ excursions المسموحة 15–30°C.</li><li>Do not freeze نقطة أساسية؛ freezing ثم thawing يقلل AFXa activity.</li><li>Multidose vials ما تُخزّن أكثر من 28 يوم بعد first use؛ اربط المدة بفتح الاستخدام.</li></ul></div><div class="blk trap"><h4>⚠ فخ شائع</h4><ul><li>فقد AFXa activity يزيد مع عدد freeze/thaw cycles، لكنه مستقل عن مدة freezing؛ لا تعكس العلاقة.</li></ul></div></div></section><section class="slide" id="s51" data-star="0" data-notes="1"><div><div class="num">Slide 51 </div><img loading="lazy" src="img/VTE_pharmaceutics/051.png" alt="Slide 51"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>سبب ضعف oral absorption للـ LMWHs ثلاثي: hydrophilicity وhigh negative charge وlarge size؛ احفظها كإجابة «ليش مو orally؟».</li><li>Enoxaparin absorption يتناسب مع dose؛ يعني linear absorption.</li><li>بعد SC injection، يصل maximum plasma Anti-Xa activity خلال 3–5 ساعات؛ هذا وقت الـ maximum.</li></ul></div><div class="blk trap"><h4>⚠ فخ شائع</h4><ul><li>ضعف gut absorption بعد oral administration ما يتعارض مع linear absorption للـ Enoxaparin بعد SC administration؛ انتبه للـ route.</li></ul></div></div></section><section class="slide" id="s52" data-star="0" data-notes="1"><div><div class="num">Slide 52 </div><img loading="lazy" src="img/VTE_pharmaceutics/052.png" alt="Slide 52"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>Dalteparin sodium يُعطى deep SubQ، وممنوع IM؛ احفظ route والتنبيه مع بعض.</li><li>السلايد يذكر IV bolus أو continuous infusion؛ recommended infusion concentration هو 20 units/mL.</li><li>Storage عند 20–25°C، والـ excursions بين 15–30°C؛ Multidose vials تبقى حتى أسبوعين في room temperature بعد opening.</li></ul></div><details><summary>🧠 كم مدة تخزين Dalteparin multidose vial بعد opening، وبأي ظروف؟</summary>حتى أسبوعين في room temperature.</details></div></section><section class="slide" id="s53" data-star="0" data-notes="1"><div><div class="num">Slide 53 </div><img loading="lazy" src="img/VTE_pharmaceutics/053.png" alt="Slide 53"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>جواب مقارنة سرعة absorption هنا: IM أسرع من SC؛ اربط IM بالحقن deep into muscles وSC بالـ subcutis.</li><li>السلايد يكرر Storage عند 20–25°C، مع excursions بين 15–30°C، ومدة Multidose vials حتى أسبوعين في room temperature بعد أول دخول للـ vial.</li></ul></div></div></section><section class="slide" id="s54" data-star="0" data-notes="1"><div><div class="num">Slide 54 </div><img loading="lazy" src="img/VTE_pharmaceutics/054.png" alt="Slide 54"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>احفظ Onset للـ Anti-Factor Xa activity: خلال 1–2 ساعة.</li><li>Duration أكثر من 12 ساعة؛ انتبه لعلامة &gt;.</li><li>Protein binding موصوف بأنه low affinity for plasma proteins؛ هذي صفة مهمة في PK.</li><li>Half-life يعتمد على route؛ القيم المعروضة في السلايد تخص IV، فلا تنسبها تلقائيًا إلى SubQ.</li></ul></div><div class="blk trap"><h4>⚠ فخ شائع</h4><ul><li>Onset خلال 1–2 ساعة مو هو Duration؛ الـ Duration هنا &gt;12 ساعة.</li></ul></div></div></section><section class="slide" id="s55" data-star="0" data-notes="1"><div><div class="num">Slide 55 </div><img loading="lazy" src="img/VTE_pharmaceutics/055.png" alt="Slide 55"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>في Fondaparinux sodium، السلايد يسمح بـ initial dose كـ IV push أو مخلوطة في NS وتُعطى خلال 1–2 دقيقة؛ انتبه لكلمة initial.</li><li>بعد IV infusion، اعمل flush للـ tubing باستخدام NS لضمان إعطاء الجرعة كاملة.</li><li>في SubQ administration، بدّل injection sites؛ وDo not administer IM.</li><li>احفظ تعليمات Prefilled Syringe: لا تطرد air bubbles قبل injection.</li></ul></div><div class="blk trap"><h4>⚠ فخ شائع</h4><ul><li>إخراج air bubbles قبل Fondaparinux injection يخالف التعليمات المذكورة؛ السلايد يقول Do not expel.</li></ul></div><details><summary>🧠 هل تطرد air bubbles من Fondaparinux syringe قبل injection؟</summary>لا؛ التعليمات تقول Do not expel air bubbles.</details></div></section><section class="slide" id="s56" data-star="0" data-notes="1"><div><div class="num">Slide 56 </div><img loading="lazy" src="img/VTE_pharmaceutics/056.png" alt="Slide 56"></div><div class="notes"><div class="blk imp"><h4>🔖 مهمة (تعليمنا، ما فيه تسجيل)</h4><ul><li>Fondaparinux يتوزع mainly in blood، وVd هو 7–11 L؛ اربط الرقم بمكان distribution.</li><li>ركز على ارتباطه بـ antithrombin III، واحفظ Bioavailability البالغة 100%.</li><li>Half-life هو 17–21 ساعة، ويطول مع renal impairment وعند elderly؛ هذي الاستثناءات المهمة.</li><li>Excretion عن طريق urine، حتى 77% كـ unchanged drug؛ احفظ إنه يُطرح بدون تغيير.</li></ul></div></div></section></main><div id="zoom"><img alt=""></div>
+<script>
+const recs = {};
+const player = document.getElementById('player'), now = document.getElementById('now');
+let cur = null;
+function toSec(t){const p=t.split(':').map(Number);return p.length==3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];}
+document.querySelectorAll('.ts').forEach(b=>b.addEventListener('click',()=>{
+  const r=recs[b.dataset.rec]; const src='../audio/'+r.id+'.m4a';
+  const go=()=>{player.currentTime=Math.max(0,toSec(b.dataset.t)-3);player.play();};
+  if(cur!==r.id){cur=r.id;player.src=src;player.addEventListener('loadedmetadata',go,{once:true});}else go();
+  now.textContent='▶ '+r.label+' @ '+b.dataset.t;
+}));
+document.querySelectorAll('.slide img').forEach(i=>i.addEventListener('click',()=>{
+  const z=document.getElementById('zoom');z.querySelector('img').src=i.src;z.style.display='flex';}));
+document.getElementById('zoom').addEventListener('click',e=>e.currentTarget.style.display='none');
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const f=b.dataset.f;
+  document.querySelectorAll('.slide').forEach(s=>{
+    const show=f=='all'||(f=='star'&&s.dataset.star=='1')||(f=='notes'&&s.dataset.notes=='1');
+    s.classList.toggle('hide',!show);});
+}));
+</script></body></html>

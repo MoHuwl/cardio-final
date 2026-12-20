@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acute HF: أي دواء؟</title><link rel="stylesheet" href="anim.css">
+<style>
+.panel{direction:rtl;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel label{display:block;margin:10px 0 2px;font-weight:600}
+.panel input[type=range]{width:100%;direction:ltr}
+.val{float:left;font-weight:700;direction:ltr}
+.cases{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.cases button{font:inherit;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#f8fafc;cursor:pointer}
+.res h2{margin:14px 0 6px;font-size:19px}
+.lane{border-radius:10px;padding:9px 12px;margin:7px 0;color:#fff;line-height:1.6}
+.lane.diur{background:var(--diur)}.lane.vaso{background:var(--vaso)}.lane.ino{background:var(--ino)}.lane.oral{background:#475569}.lane.fluid{background:#0891b2}.lane.mcs{background:#7f1d1d}
+.lane small{display:block;opacity:.92}
+.drugs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:0 20px 20px;max-width:1400px;margin:auto;direction:rtl}
+.drug{background:#fff;border:1px solid var(--line);border-top:5px solid;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6}
+.drug h3{margin:0 0 4px;font-size:15px}
+.note{font-size:12.5px;color:var(--mut)}
+</style><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1d2433"><link rel="apple-touch-icon" href="../icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="../pwa.js" defer></script></head><body>
+<header><h1>🎬 Acute HF: حدد الـ subset، واختار الدواء</h1>
+<div class="sub">Interactive. حرّك القيم أو اختر حالة جاهزة. الخوارزمية من سلايد 42، والجرعات من سلايد 43–46 (HF_thera_acute).</div></header>
+<div class="wrap">
+<div class="stage">
+<svg viewBox="0 0 620 470" role="img" aria-label="Forrester-style subsets plot">
+ <rect x="70" y="20" width="250" height="190" fill="#ecfdf5"/><rect x="320" y="20" width="250" height="190" fill="#eff6ff"/>
+ <rect x="70" y="210" width="250" height="190" fill="#fffbeb"/><rect x="320" y="210" width="250" height="190" fill="#fef2f2"/>
+ <text x="195" y="60" text-anchor="middle" font-size="17" font-weight="700">Subset I</text><text x="195" y="82" text-anchor="middle" class="lbl">warm &amp; dry</text>
+ <text x="445" y="60" text-anchor="middle" font-size="17" font-weight="700">Subset II</text><text x="445" y="82" text-anchor="middle" class="lbl">warm &amp; wet (الأشيع)</text>
+ <text x="195" y="250" text-anchor="middle" font-size="17" font-weight="700">Subset III</text><text x="195" y="272" text-anchor="middle" class="lbl">cold &amp; dry</text>
+ <text x="445" y="250" text-anchor="middle" font-size="17" font-weight="700">Subset IV</text><text x="445" y="272" text-anchor="middle" class="lbl">cold &amp; wet</text>
+ <line x1="320" y1="20" x2="320" y2="400" stroke="#334155" stroke-dasharray="6 5"/>
+ <line x1="70" y1="210" x2="570" y2="210" stroke="#334155" stroke-dasharray="6 5"/>
+ <line x1="70" y1="400" x2="575" y2="400" stroke="#334155"/><line x1="70" y1="15" x2="70" y2="400" stroke="#334155"/>
+ <text x="320" y="420" text-anchor="middle" class="lbl">18</text><text x="60" y="214" text-anchor="end" class="lbl">2.2</text>
+ <text x="320" y="445" text-anchor="middle" class="lbl">PCWP (mmHg) = preload / congestion: dry ← → wet</text>
+ <text x="22" y="210" text-anchor="middle" class="lbl" transform="rotate(-90 22 210)">Cardiac index = perfusion: cold ↓ ↑ warm</text>
+ <circle id="pt" r="11" fill="#0f172a" stroke="#fff" stroke-width="3"><animate attributeName="r" values="11;14;11" dur="1.6s" repeatCount="indefinite"/></circle>
+</svg>
+<div class="panel">
+ <div class="cases">حالات جاهزة:
+  <button data-c="2.6,24,128">Wet فقط</button>
+  <button data-c="1.8,26,82">Cold + wet + hypotension</button>
+  <button data-c="1.9,25,140">Cold + wet، BP OK</button>
+  <button data-c="1.7,12,100">Cold + dry، PCWP 12</button>
+  <button data-c="1.9,16,96">Cold + dry، PCWP 16</button>
+  <button data-c="2.7,14,118">Warm + dry</button>
+ </div>
+ <label>Cardiac index (L/min/m²) <span class="val" id="vci"></span></label><input id="ci" type="range" min="1.0" max="3.5" step="0.1" value="2.6">
+ <label>PCWP (mmHg) <span class="val" id="vpc"></span></label><input id="pc" type="range" min="4" max="36" step="1" value="24">
+ <label>SBP (mmHg) <span class="val" id="vsb"></span></label><input id="sb" type="range" min="60" max="190" step="2" value="128">
+</div>
+</div>
+<div class="panel res" aria-live="polite"><div id="out"></div>
+ <p class="note">⚠ ولا دواء من أدوية الـ ADHF أثبت إنه يقلل الـ mortality (سلايد 41). الهدف أعراض و hemodynamics، ثم نعمل optimize للـ GDMT.</p></div>
+</div>
+<div class="drugs">
+ <div class="drug" style="border-top-color:var(--diur)"><h3>Loop diuretics (IV)</h3>Furosemide PO:IV = <b>2:1</b>، و bumetanide 1:1. Torsemide oral فقط.<br>بداية حتى <b>2.5×</b> الجرعة المنزلية. لو الاستجابة ضعيفة: <b>ضاعف الجرعة</b> قبل ما تزيد التكرار.</div>
+ <div class="drug" style="border-top-color:var(--diur)"><h3>Diuretic resistance</h3>↑ loop dose، ثم continuous infusion، ثم + thiazide (metolazone 2.5–5 mg، الأشيع لأنه رخيص)، ثم + IV vasodilator (بدون hypotension)، ثم + inotrope، ثم PAC/UF/MCS.</div>
+ <div class="drug" style="border-top-color:var(--vaso)"><h3>Nitroglycerin</h3>Venous ← ↓PCWP. فوق 100 mcg/min يصير arterial ← ↓SVR. 10–25 mcg/min، titrate كل 10–20 دقيقة (max 200). <b>Tachyphylaxis</b>.</div>
+ <div class="drug" style="border-top-color:var(--vaso)"><h3>Nitroprusside</h3>Venous + arterial ← ↓PCWP و ↓SVR و ↑CO. 0.1–0.2 mcg/kg/min (max 3). Toxicity: <b>cyanide → thiocyanate</b> (renal).</div>
+ <div class="drug" style="border-top-color:var(--ino)"><h3>Dobutamine</h3>β1 agonist ← ↑CO و ↑HR. 2–10 mcg/kg/min (max 20). t½ = 2 min.</div>
+ <div class="drug" style="border-top-color:var(--ino)"><h3>Milrinone</h3>PDE-3 inhibitor = <b>inodilator</b> ← ↑CO و ↓SVR و ↓PVR. 0.125–0.5 mcg/kg/min (max 0.75)، <b>بدون bolus</b> (hypotension). t½ 2–4 h، renal ← نقص الجرعة في الـ CKD. الأفضل للـ home inotrope.</div>
+</div>
+<footer>المصدر: HF_thera_acute سلايدات 41–46 + شرح الدكتور (التسجيل 48:49–86:15)</footer>
+<script>
+const $=id=>document.getElementById(id);
+function plan(ci,pc,sb){
+  const warm=ci>2.2, wet=pc>=18; let s,L=[];
+  if(warm&&!wet){s='Subset I: warm & dry';L.push(['oral','Optimize chronic oral medications','ما يحتاج IV. نرتب الـ GDMT.']);}
+  else if(warm&&wet){s='Subset II: warm & wet';
+    L.push(['diur','IV loop diuretic','furosemide IV (≤ 2.5× home dose)']);
+    L.push(['vaso','± IV vasodilator','nitroglycerin / nitroprusside']);
+    L.push(['diur','الأعراض مستمرة؟ diuretic resistance','ضاعف الجرعة، ثم infusion، ثم + metolazone، ثم PAC']);}
+  else if(!warm&&!wet){s='Subset III: cold & dry';
+    if(pc<=15){L.push(['fluid','IV fluids','PCWP ≤ 15 (أو orthostatic) ← hypovolemic. نعطي سوائل بحذر.']);}
+    else if(sb>=90){L.push(['vaso','IV vasodilator','PCWP 15–18 و SBP ≥ 90 ← نقلل الـ SVR فيزيد الـ CO']);L.push(['ino','ما تحسن ← IV inotrope','']);}
+    else{L.push(['ino','IV inotrope (± vasopressor)','SBP < 90: dobutamine أو milrinone']);}
+    L.push(['mcs','ما تحسن ← MCS','mechanical circulatory support']);}
+  else{s='Subset IV: cold & wet';
+    if(sb<90){L.push(['ino','IV inotrope (± vasopressor if needed)','SBP < 90']);L.push(['diur','+ IV diuretic','بعد ما نرفع الـ perfusion']);}
+    else{L.push(['diur','IV diuretic','SBP ≥ 90']);L.push(['vaso','± IV vasodilator','يقلل الـ afterload فيرفع الـ CO']);L.push(['ino','ما تحسن ← IV inotrope + diuretic','']);}
+    L.push(['mcs','ما تحسن ← MCS','']);}
+  return {s,L};
+}
+function upd(){
+  const ci=+$('ci').value,pc=+$('pc').value,sb=+$('sb').value;
+  $('vci').textContent=ci.toFixed(1);$('vpc').textContent=pc;$('vsb').textContent=sb;
+  const xx=pc<18?70+(pc/18)*250:320+((pc-18)/18)*250, yy=ci>2.2?210-((ci-2.2)/1.3)*190:210+((2.2-ci)/1.2)*190;
+  $('pt').setAttribute('cx',Math.min(565,Math.max(75,xx)));$('pt').setAttribute('cy',Math.min(395,Math.max(25,yy)));
+  const p=plan(ci,pc,sb);
+  $('out').innerHTML='<h2>'+p.s+'</h2>'+p.L.map(l=>'<div class="lane '+l[0]+'"><b>'+l[1]+'</b>'+(l[2]?'<small>'+l[2]+'</small>':'')+'</div>').join('')+
+   '<p class="note">CI '+ci.toFixed(1)+' → '+(ci>2.2?'warm':'cold')+' · PCWP '+pc+' → '+(pc>=18?'wet':'dry')+' · SBP '+sb+'</p>';
+}
+['ci','pc','sb'].forEach(id=>$(id).addEventListener('input',upd));
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const [a,c,d]=b.dataset.c.split(',');$('ci').value=a;$('pc').value=c;$('sb').value=d;upd();}));
+upd();
+</script></body></html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stroke: Save the penumbra</title><link rel="stylesheet" href="anim.css"><link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#1d2433"><link rel="apple-touch-icon" href="../icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><script src="../pwa.js" defer></script></head><body>
+<header><h1>🎬 Ischemic stroke: أنقذ الـ penumbra</h1>
+<div class="sub">من الانسداد إلى الـ reperfusion ثم الـ secondary prevention. الأرقام من سلايدات STROKE_thera، والمخطط تبسيطي.</div></header>
+<div class="wrap">
+<div class="stage">
+<svg viewBox="0 0 620 470" role="img" aria-label="Stroke reperfusion diagram">
+ <defs>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fed7aa"/><line x1="0" y1="0" x2="0" y2="8" stroke="#f97316" stroke-width="3"/></pattern>
+  <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#7f1d1d"/><path d="M0,0 L10,10 M10,0 L0,10" stroke="#fca5a5" stroke-width="1.2"/></pattern>
+ </defs>
+ <!-- brain territory -->
+ <ellipse cx="310" cy="250" rx="250" ry="170" fill="#f1f5f9" stroke="#cbd5e1"/>
+ <!-- artery -->
+ <path d="M310,40 L310,130 C310,160 280,170 250,185" fill="none" stroke="#ef4444" stroke-width="16" stroke-linecap="round"/>
+ <path d="M310,130 C310,160 340,170 380,185" fill="none" stroke="#ef4444" stroke-width="12" stroke-linecap="round"/>
+ <text x="330" y="60" class="lbl">MCA</text>
+ <!-- flow dots: before occlusion only up to clot; after reperfusion full -->
+ <g data-in="0" data-out="4"><circle r="5" fill="#fff"><animateMotion dur="1.2s" repeatCount="indefinite" path="M310,40 L310,118"/></circle></g>
+ <g data-in="4"><circle r="5" fill="#fff"><animateMotion dur="1.6s" repeatCount="indefinite" path="M310,40 L310,130 C310,160 280,170 250,185"/></circle><circle r="5" fill="#fff"><animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite" path="M310,40 L310,130 C310,160 340,170 380,185"/></circle></g>
+ <!-- tissue -->
+ <circle cx="250" cy="275" r="95" fill="url(#hatch)" data-in="0" data-out="4"/>
+ <circle cx="250" cy="275" r="95" fill="#bbf7d0" data-in="4"/>
+ <circle cx="250" cy="275" r="42" fill="#6b7280"/>
+ <text x="250" y="280" text-anchor="middle" fill="#fff" font-size="13">core</text>
+ <text x="250" y="200" text-anchor="middle" class="lbl" data-in="0" data-out="4">penumbra (salvageable)</text>
+ <text x="250" y="200" text-anchor="middle" class="lbl" fill="#15803d" data-in="4">penumbra انقذت ✔</text>
+ <!-- clot -->
+ <rect x="296" y="112" width="28" height="30" rx="8" fill="url(#mesh)" data-in="0" data-out="4"/>
+ <text x="335" y="132" class="small" data-in="0" data-out="4">clot (fibrin)</text>
+ <!-- step 1: LKW clock + CT -->
+ <g data-in="1" data-out="2">
+  <circle cx="500" cy="95" r="42" fill="#fff" stroke="#0f172a" stroke-width="3"/><line x1="500" y1="95" x2="500" y2="62" stroke="#0f172a" stroke-width="3"/><line x1="500" y1="95" x2="524" y2="108" stroke="#0f172a" stroke-width="3"><animateTransform attributeName="transform" type="rotate" from="0 500 95" to="360 500 95" dur="4s" repeatCount="indefinite"/></line>
+  <text x="500" y="155" text-anchor="middle" class="lbl">Last known well</text>
+  <foreignObject x="400" y="330" width="210" height="110"><div xmlns="http://www.w3.org/1999/xhtml" class="card"><h4>Non-contrast CT</h4>دم؟ ← <span class="no">hemorrhagic pathway</span> (لا lytic)<br/>ما فيه دم ← نكمل الـ ischemic pathway</div></foreignObject>
+ </g>
+ <!-- step 2: gates -->
+ <g data-in="2" data-out="3"><foreignObject x="370" y="150" width="245" height="300"><div xmlns="http://www.w3.org/1999/xhtml" class="card"><h4>بوابات الـ alteplase</h4><ul>
+  <li><b>Onset ≤ 4.5 h</b> وعمر ≥ 18</li><li><b>BP ≤ 185/110</b> (ننزله أول لو أعلى)</li><li><b>Platelets ≥ 100,000</b>، و <b>INR ≤ 1.7</b></li><li><b>Glucose ≥ 50</b></li><li>لا ICH سابق، ولا stroke أو head trauma خلال <b>3 شهور</b></li><li>Heparin خلال 48h مع aPTT مرتفع ← لا</li></ul>
+  <div style="margin-top:4px"><b>3–4.5h فقط:</b> عمر &gt; 80، و OAC، و NIHSS &gt; 25، و stroke + DM</div></div></foreignObject></g>
+ <!-- step 3: dosing -->
+ <g data-in="3" data-out="4">
+  <foreignObject x="370" y="150" width="245" height="300"><div xmlns="http://www.w3.org/1999/xhtml" class="card" style="border-color:#16a34a"><h4 style="color:#16a34a">Alteplase</h4><span class="en">0.9 mg/kg (max 90 mg)</span><br/><span class="en">10%</span> bolus خلال دقيقة، والباقي <span class="en">90%</span> خلال 60 دقيقة
+  <div style="display:flex;height:16px;margin:6px 0;direction:ltr"><div style="width:10%;background:#15803d"></div><div style="flex:1;background:#86efac"></div></div>
+  مثال: <span class="en">70 kg → 63 mg = 6.3 mg bolus + 56.7 mg infusion</span><hr/><h4 style="color:#16a34a">Tenecteplase</h4><span class="en">0.25 mg/kg (max 25 mg)</span> <b>single bolus</b><br/>t½ أطول + fibrin-specific. جرعة <span class="en">0.4 mg/kg</span> ✕</div></foreignObject>
+ </g>
+ <!-- step 4: plasmin scissors -->
+ <g data-in="4" data-out="5"><text x="420" y="120" class="lbl" fill="#16a34a">plasminogen → <tspan font-weight="700">plasmin</tspan> ✂ fibrin</text><text x="420" y="140" class="small">الـ core ما يرجع، اللي ينقذ هو الـ penumbra</text></g>
+ <!-- step 5: thrombectomy -->
+ <g data-in="5" data-out="6"><foreignObject x="380" y="160" width="235" height="250"><div xmlns="http://www.w3.org/1999/xhtml" class="card" style="border-color:#2563eb"><h4>Mechanical thrombectomy</h4><ul><li>ICA أو M1 occlusion (LVO)</li><li>NIHSS ≥ 6، و ASPECTS ≥ 6</li><li>Pre-stroke mRS 0–1، وعمر ≥ 18</li><li><b>Groin puncture ≤ 6 h</b></li></ul>لا تنتظر استجابة الـ lysis. وهو البديل لو الـ alteplase contraindicated.</div></foreignObject></g>
+ <!-- step 6: after lysis -->
+ <g data-in="6" data-out="7"><foreignObject x="370" y="150" width="245" height="300"><div xmlns="http://www.w3.org/1999/xhtml" class="card"><h4>أول 24 ساعة بعد الـ lysis</h4><ul><li><b>BP &lt; 180/105</b></li><li>BP + neuro: كل 15 دقيقة × 2h، ثم كل 30 دقيقة × 6h، ثم كل ساعة لين 24h</li><li><span class="no">ممنوع</span> antithrombotics و pharmacologic VTE prophylaxis (IPC بداله)</li><li>CT بعد 24h ← <span class="ok">aspirin 24–48h</span></li></ul><b>ICH؟</b> stop، ثم CT و labs، ثم cryo 10 units، ثم TXA 1 g</div></foreignObject></g>
+ <!-- step 7: secondary -->
+ <g data-in="7"><rect x="0" y="0" width="620" height="470" fill="#fff" opacity=".88"/>
+  <foreignObject x="20" y="30" width="280" height="250"><div xmlns="http://www.w3.org/1999/xhtml" class="card" style="border-color:#7c3aed"><h4 style="color:#7c3aed">Cardioembolic (AF)</h4><b>Anticoagulant</b>: DOAC (warfarin لو mechanical valve أو moderate–severe MS)<br/>يبدأ <b>within 14 days</b> (خوف hemorrhagic transformation)، و CHA₂DS₂-VA</div></foreignObject>
+  <foreignObject x="320" y="30" width="280" height="250"><div xmlns="http://www.w3.org/1999/xhtml" class="card" style="border-color:#c026d3"><h4 style="color:#c026d3">Non-cardioembolic</h4><b>Single antiplatelet</b>: aspirin 50–325 (1A)، أو clopidogrel 75، أو ASA-dipyridamole (1B)<br/>Minor (NIHSS ≤ 3) أو TIA ABCD2 ≥ 4 ← <b>ASA + clopidogrel 21 يوم</b></div></foreignObject>
+  <foreignObject x="120" y="300" width="380" height="140"><div xmlns="http://www.w3.org/1999/xhtml" class="card"><h4>للكل</h4>Atorvastatin <b>80</b> (SPARCL)، و ACEi + thiazide (PROGRESS) بعد 3 أيام، هدف &lt; 130/80، و lifestyle</div></foreignObject>
+ </g>
+</svg>
+<div class="ctrl"><button data-act="reset">↺ إعادة</button><button data-act="prev">→ السابق</button><span class="count"></span><button class="pri" data-act="next">التالي ←</button></div>
+</div>
+<div class="side"><ol>
+ <li><b>1. الانسداد: core و penumbra</b><div class="d">الجلطة تسد الشريان. في النص <span class="en">core</span> ميت ما يرجع، وحوله <span class="en">penumbra</span> مهدد لكن ينقذ إذا رجع الدم بسرعة. كل دقيقة تأخير، الـ penumbra ينضم للـ core.</div></li>
+ <li><b>2. الوقت + CT</b><div class="d">حدد <span class="en">last known well</span>، وفعّل code stroke. Non-contrast CT أولاً عشان نستبعد hemorrhage.</div><div class="ref">سلايد 4 و 13 و 23</div></li>
+ <li><b>3. هل هو candidate؟</b><div class="d">الوقت وحده ما يكفي. الدكتور: أكثر من 50% من الـ code strokes ما أخذوا alteplase بسبب الـ exclusions. ولاحظ إن exclusions الـ 3–4.5h ما تنطبق داخل أول 3 ساعات.</div><div class="ref">سلايد 15</div></li>
+ <li><b>4. الجرعة</b><div class="d">Alteplase 0.9 mg/kg (max 90) مقسومة 10% bolus و 90% infusion خلال ساعة. Tenecteplase 0.25 mg/kg (max 25) bolus واحد.</div><div class="ref">سلايد 14 و 16 و 17</div></li>
+ <li><b>5. Reperfusion</b><div class="d">الـ fibrinolytic يحوّل <span class="en">plasminogen → plasmin</span> فيقص الـ fibrin ويرجع الدم. الـ penumbra ينقذ، والـ core لا.</div></li>
+ <li><b>6. Thrombectomy</b><div class="d">مسار موازي للـ LVO، وهو first line لو انطبقت الشروط. لا ننتظر نشوف هل الـ lysis نفع.</div><div class="ref">سلايد 21 و 22</div></li>
+ <li><b>7. أول 24 ساعة</b><div class="d">ضغط ومراقبة، ولا antithrombotics ولا enoxaparin للـ VTE (لو مكتوب: hold وكلّم الطبيب). CT بعد 24h ثم aspirin.</div><div class="ref">سلايد 7 و 14 و 18 و 19</div></li>
+ <li><b>8. Secondary prevention</b><div class="d">القاعدة اللي كررها الدكتور «للمرة المليون»: cardioembolic ← anticoagulant، و non-cardioembolic ← antiplatelet. والكل statin + ضغط.</div><div class="ref">سلايد 8–12</div></li>
+</ol></div>
+</div>
+<footer>⌨ الأسهم أو Space للتنقل · أخضر = fibrinolytics، بنفسجي = anticoagulants، وردي = antiplatelets</footer>
+<script src="anim.js"></script></body></html>
